@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DeepMindGraph</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%235747c3'/%3E%3Cpath d='M16 6l10 10-10 10L6 16z' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><span class="logo" aria-hidden="true">◇</span><div><strong>DeepMindGraph</strong><small>마인드맵 편집기</small></div></div>
+    <div class="actions">
+      <div class="views" role="group" aria-label="보기 방식">
+        <button id="graph-view" class="btn btn-sm btn-outline-secondary" aria-pressed="true">그래프</button>
+        <button id="outline-view" class="btn btn-sm btn-outline-secondary" aria-pressed="false">하행식</button>
+      </div>
+      <button id="undo" class="btn btn-sm btn-outline-secondary" title="Ctrl+Z">실행 취소</button>
+      <button id="design" class="btn btn-sm btn-outline-secondary" aria-controls="design-panel" aria-expanded="false" title="Alt+D">디자인</button>
+      <button id="export-svg" class="btn btn-sm btn-outline-secondary">SVG 저장</button>
+      <button id="export-mermaid" class="btn btn-sm btn-primary">Mermaid 저장</button>
+    </div>
+  </header>
+  <main>
+    <div class="edit-actions d-flex flex-wrap gap-2" role="group" aria-label="노드 편집">
+      <button id="add-child" class="btn btn-sm btn-primary">+ 자식</button>
+      <button id="add-sibling" class="btn btn-sm btn-outline-secondary">+ 형제</button>
+      <button id="delete-node" class="btn btn-sm btn-outline-secondary">노드 삭제</button>
+      <button id="delete-branch" class="btn btn-sm btn-outline-danger">가지 삭제</button>
+      <button id="sort-depth" class="btn btn-sm btn-outline-secondary">깊이 정렬</button>
+    </div>
+    <section class="workspace" aria-label="마인드맵 작업 공간">
+      <aside id="tree-panel" aria-labelledby="tree-heading">
+        <h2 id="tree-heading">마인드맵 트리</h2>
+        <p>항목을 선택해 노드로 이동하세요.</p>
+        <ul id="tree-list" class="list-unstyled"></ul>
+      </aside>
+      <div class="canvas-workspace">
+        <details class="shortcut-help">
+          <summary>키보드 명령</summary>
+          <div class="shortcut-popover" tabindex="0" role="region" aria-label="키보드 명령 목록">
+            <p>캔버스에서 노드를 선택한 뒤 바로 입력하면 이름 뒤에 글자가 추가됩니다.</p>
+            <div class="shortcuts">
+              <span><kbd>Alt + +</kbd> 자식 추가</span>
+              <span><kbd>Ctrl + →</kbd> 형제 추가</span>
+              <span><kbd>방향키</kbd> 또는 <kbd>Alt + 방향키</kbd> 이동</span>
+              <span><kbd>Enter</kbd> / <kbd>F2</kbd> 이름 편집</span>
+              <span><kbd>Del</kbd> 또는 <kbd>Alt + -</kbd> 노드 삭제</span>
+              <span><kbd>Shift + Del</kbd> 가지 삭제</span>
+              <span><kbd>Alt + V</kbd> 깊이 정렬</span>
+              <span><kbd>Ctrl + Shift + Space</kbd> 또는 <kbd>Alt + D</kbd> 디자인</span>
+              <span><kbd>Ctrl + Z</kbd> 실행 취소</span>
+            </div>
+          </div>
+        </details>
+        <div id="viewport" aria-label="마인드맵">
+          <div id="canvas"></div>
+        </div>
+      </div>
+      <aside id="design-panel" hidden>
+        <h2>노드 편집</h2>
+        <p id="design-target"></p>
+        <form id="node-text-form">
+          <label for="node-text" class="form-label">노드 텍스트</label>
+          <div class="input-group">
+            <input id="node-text" class="form-control" type="text">
+            <button class="btn btn-outline-primary" type="submit">저장</button>
+          </div>
+        </form>
+        <label class="inspector-field">색상 <input id="node-color" type="color"></label>
+        <label class="inspector-field">크기 <select id="node-size" class="form-select form-select-sm">
+          <option value="small">작게</option>
+          <option value="medium">보통</option>
+          <option value="large">크게</option>
+        </select></label>
+      </aside>
+    </section>
+    <footer>
+      <p id="status" role="status"></p>
+    </footer>
+  </main>
+</body>
+</html>
+
+
+
